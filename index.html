@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Топ‑Пол — напольные покрытия, монтаж и сервис</title>
+  <meta name="description" content="Оригинальный шаблон сайта компании по напольным покрытиям: каталог, услуги, портфолио, калькулятор сметы и контакты." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ["Inter", "ui-sans-serif", "system-ui"] },
+          colors: {
+            brand: {
+              50: '#f5f9ff', 100: '#e9f1ff', 200: '#cfe0ff', 300: '#a8c6ff',
+              400: '#7aa5ff', 500: '#4a7fff', 600: '#2d61e5', 700: '#214bb3',
+              800: '#1b3c8c', 900: '#162f6d'
+            }
+          },
+          boxShadow: {
+            soft: '0 10px 30px rgba(0,0,0,0.08)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.7); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans">
+  <!-- Top bar -->
+  <div class="w-full bg-slate-900 text-slate-100 text-sm">
+    <div class="max-w-7xl mx-auto px-4 py-2 flex items-center justify-between">
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline">🏢 Пн–Сб: 9:00–19:00</span>
+        <a href="tel:+79990000000" class="hover:underline">📞 +7 (999) 000‑00‑00</a>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="text-slate-300 hover:text-white">Связаться</a>
+        <a href="#calc" class="text-slate-300 hover:text-white">Калькулятор</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-200/60">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-2xl bg-brand-600 text-white grid place-items-center shadow-soft">TP</div>
+        <div class="leading-tight">
+          <div class="text-lg font-extrabold tracking-tight">Топ‑Пол</div>
+          <div class="text-xs text-slate-500 -mt-0.5">напольные покрытия и монтаж</div>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <a href="#catalog" class="hover:text-brand-700">Каталог</a>
+        <a href="#services" class="hover:text-brand-700">Услуги</a>
+        <a href="#portfolio" class="hover:text-brand-700">Портфолио</a>
+        <a href="#about" class="hover:text-brand-700">О нас</a>
+        <a href="#reviews" class="hover:text-brand-700">Отзывы</a>
+        <a href="#contact" class="hover:text-brand-700">Контакты</a>
+      </nav>
+      <div class="flex items-center gap-2">
+        <button id="openQuote" class="hidden sm:inline-flex px-4 py-2 rounded-2xl bg-brand-600 text-white hover:bg-brand-700 shadow-soft">Заявка</button>
+        <button id="openMenu" class="md:hidden p-2 rounded-xl border border-slate-200">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div id="mobileMenu" class="fixed inset-0 bg-slate-900/60 hidden">
+    <div class="absolute right-0 top-0 bottom-0 w-72 bg-white p-6 shadow-xl">
+      <div class="flex items-center justify-between mb-6">
+        <div class="text-lg font-bold">Меню</div>
+        <button id="closeMenu" class="p-2">✕</button>
+      </div>
+      <nav class="grid gap-3 text-base">
+        <a href="#catalog" class="hover:text-brand-700">Каталог</a>
+        <a href="#services" class="hover:text-brand-700">Услуги</a>
+        <a href="#portfolio" class="hover:text-brand-700">Портфолио</a>
+        <a href="#about" class="hover:text-brand-700">О нас</a>
+        <a href="#reviews" class="hover:text-brand-700">Отзывы</a>
+        <a href="#contact" class="hover:text-brand-700">Контакты</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1613541444691-3e1b9a09c0d7?q=80&w=1920&auto=format&fit=crop" alt="Напольные покрытия" class="w-full h-[56vh] sm:h-[64vh] object-cover"/>
+    <div class="absolute inset-0 bg-gradient-to-t from-slate-900/70 to-transparent"></div>
+    <div class="absolute inset-0 flex items-end">
+      <div class="max-w-7xl mx-auto px-4 pb-10">
+        <div class="max-w-2xl text-white">
+          <h1 class="text-3xl sm:text-5xl font-extrabold leading-tight">Напольные покрытия под ключ: дизайн, поставка и монтаж</h1>
+          <p class="mt-4 text-slate-100/90">Ламинат, паркет, кварц‑винил, ковролин и коммерческие покрытия. Гарантия на материалы и работы.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#catalog" class="px-5 py-3 rounded-2xl bg-white text-slate-900 font-semibold shadow-soft">Перейти в каталог</a>
+            <a href="#calc" class="px-5 py-3 rounded-2xl bg-slate-900/70 border border-white/30 text-white">Рассчитать смету</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust bar -->
+  <section class="bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 py-8 grid grid-cols-2 sm:grid-cols-4 gap-6 text-center">
+      <div><div class="text-2xl font-extrabold">12+ лет</div><div class="text-sm text-slate-500">на рынке</div></div>
+      <div><div class="text-2xl font-extrabold">3 500+</div><div class="text-sm text-slate-500">реализованных объектов</div></div>
+      <div><div class="text-2xl font-extrabold">5 лет</div><div class="text-sm text-slate-500">гарантия на монтаж</div></div>
+      <div><div class="text-2xl font-extrabold">48 часов</div><div class="text-sm text-slate-500">от замера до сметы</div></div>
+    </div>
+  </section>
+
+  <!-- Catalog -->
+  <section id="catalog" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between gap-4 mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Каталог покрытий</h2>
+        <div class="flex items-center gap-3">
+          <input id="search" type="search" placeholder="Поиск..." class="px-3 py-2 rounded-xl border border-slate-300 w-48 sm:w-64" />
+          <select id="filter" class="px-3 py-2 rounded-xl border border-slate-300">
+            <option value="all">Все</option>
+            <option value="home">Для дома</option>
+            <option value="office">Офис</option>
+            <option value="wet">Влажные зоны</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="products" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6"></div>
+
+      <template id="product-card">
+        <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-soft">
+          <img class="w-full h-40 object-cover group-hover:scale-105 transition-transform" />
+          <div class="p-4">
+            <div class="text-sm text-slate-500" data-category></div>
+            <h3 class="font-semibold mt-1" data-title></h3>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="text-lg font-bold" data-price></div>
+              <button class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm hover:bg-slate-50" data-add>В корзину</button>
+            </div>
+          </div>
+        </article>
+      </template>
+
+      <!-- Cart bar -->
+      <div id="cartBar" class="fixed bottom-6 left-1/2 -translate-x-1/2 hidden">
+        <div class="bg-slate-900 text-white rounded-2xl shadow-soft px-4 py-3 flex items-center gap-4">
+          <div>🧺 <span id="cartCount">0</span> товаров на сумму <span id="cartTotal">0</span> ₽</div>
+          <a href="#calc" class="px-3 py-1.5 rounded-xl bg-white text-slate-900 font-semibold">Оформить</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-8">Услуги</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-5 rounded-2xl border border-slate-200 shadow-soft bg-gradient-to-br from-white to-slate-50">
+          <div class="text-xl font-semibold">Монтаж покрытий</div>
+          <p class="text-sm text-slate-600 mt-2">Профессиональная укладка ламината, паркета, ПВХ и ковролина с подготовкой основания.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 shadow-soft bg-gradient-to-br from-white to-slate-50">
+          <div class="text-xl font-semibold">Демонтаж и стяжка</div>
+          <p class="text-sm text-slate-600 mt-2">Демонтаж старых покрытий, устройство стяжек, наливных полов и шумоизоляции.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 shadow-soft bg-gradient-to-br from-white to-slate-50">
+          <div class="text-xl font-semibold">Коммерческие объекты</div>
+          <p class="text-sm text-slate-600 mt-2">Проектирование и реализация напольных решений для офисов, магазинов и HoReCa.</p>
+        </div>
+        <div class="p-5 rounded-2xl border border-slate-200 shadow-soft bg-gradient-to-br from-white to-slate-50">
+          <div class="text-xl font-semibold">Сервис и уход</div>
+          <p class="text-sm text-slate-600 mt-2">Ремонт, циклёвка, обновление лаковых покрытий, регулярное обслуживание.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portfolio -->
+  <section id="portfolio" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="flex items-end justify-between mb-8">
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Портфолио</h2>
+        <div class="text-sm text-slate-500">Реальные фотографии объектов</div>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <img class="rounded-xl shadow-soft" alt="Проект 1" src="https://images.unsplash.com/photo-1582582494700-66d5e8a88f8f?q=80&w=1200&auto=format&fit=crop" />
+        <img class="rounded-xl shadow-soft" alt="Проект 2" src="https://images.unsplash.com/photo-1586104195538-c2d9b80f5d98?q=80&w=1200&auto=format&fit=crop" />
+        <img class="rounded-xl shadow-soft" alt="Проект 3" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1200&auto=format&fit=crop" />
+        <img class="rounded-xl shadow-soft" alt="Проект 4" src="https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?q=80&w=1200&auto=format&fit=crop" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10 items-center">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Почему нас выбирают</h2>
+        <ul class="mt-4 grid gap-3 text-slate-700">
+          <li>— Комплексный подход: материалы, логистика, монтаж и гарантии.</li>
+          <li>— Только проверенные бренды и сертифицированные решения.</li>
+          <li>— Прозрачные сметы и фиксированные сроки.</li>
+          <li>— Собственные бригады с опытом от 5 лет.</li>
+        </ul>
+      </div>
+      <div class="bg-slate-100 rounded-2xl p-6 shadow-soft">
+        <div class="text-lg font-semibold">Этапы работ</div>
+        <ol class="mt-3 grid gap-2 text-sm">
+          <li><b>1.</b> Заявка и консультация</li>
+          <li><b>2.</b> Выезд мастера и замер</li>
+          <li><b>3.</b> Подбор материалов и смета</li>
+          <li><b>4.</b> Подготовка основания</li>
+          <li><b>5.</b> Укладка и приёмка</li>
+          <li><b>6.</b> Гарантийное обслуживание</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section id="reviews" class="py-16">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-8">Отзывы клиентов</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-soft">
+          <blockquote class="text-slate-700">Сделали аккуратно и в срок. Помогли подобрать ламинат под тёплый пол. Рекомендую!</blockquote>
+          <figcaption class="mt-3 text-sm text-slate-500">Алексей К., Москва</figcaption>
+        </figure>
+        <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-soft">
+          <blockquote class="text-slate-700">Отличная коммуникация, коммерческое помещение сдали за выходные, без простоев.</blockquote>
+          <figcaption class="mt-3 text-sm text-slate-500">Ирина П., управляющая</figcaption>
+        </figure>
+        <figure class="bg-white rounded-2xl border border-slate-200 p-5 shadow-soft">
+          <blockquote class="text-slate-700">Качественная стяжка и укладка ПВХ плитки. Смета совпала с итогом.</blockquote>
+          <figcaption class="mt-3 text-sm text-slate-500">Дмитрий Л., частный дом</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calculator -->
+  <section id="calc" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-3xl font-extrabold mb-6">Калькулятор сметы</h2>
+      <form id="quoteForm" class="grid md:grid-cols-2 gap-6">
+        <div class="grid gap-4">
+          <div>
+            <label class="text-sm text-slate-600">Покрытие</label>
+            <select name="type" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300" required>
+              <option value="laminate">Ламинат</option>
+              <option value="vinyl">Кварц‑винил</option>
+              <option value="parquet">Паркет</option>
+              <option value="carpet">Ковролин</option>
+            </select>
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Площадь, м²</label>
+            <input name="area" type="number" min="1" step="1" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300" placeholder="Например, 45" required />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Основание</label>
+            <select name="base" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300">
+              <option value="flat">Ровное</option>
+              <option value="needs">Нужна подготовка</option>
+            </select>
+          </div>
+          <div class="flex items-center gap-3">
+            <input id="underfloor" type="checkbox" class="w-4 h-4" />
+            <label for="underfloor" class="text-sm">Тёплый пол</label>
+          </div>
+        </div>
+        <div class="grid gap-4">
+          <div>
+            <label class="text-sm text-slate-600">Имя</label>
+            <input name="name" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300" required />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Телефон</label>
+            <input name="phone" type="tel" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300" required />
+          </div>
+          <div>
+            <label class="text-sm text-slate-600">Город</label>
+            <input name="city" class="mt-1 w-full px-3 py-2 rounded-xl border border-slate-300" placeholder="Например, Москва" />
+          </div>
+          <button class="px-5 py-3 rounded-2xl bg-brand-600 text-white font-semibold hover:bg-brand-700 shadow-soft">Получить смету</button>
+          <div id="quoteResult" class="hidden p-4 rounded-2xl bg-slate-100 text-slate-800"></div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="py-16">
+    <div class="max-w-7xl mx-auto px-4 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold">Контакты</h2>
+        <p class="mt-2 text-slate-600">Заполните форму — перезвоним в течение рабочего часа.</p>
+        <form id="contactForm" class="mt-6 grid gap-4">
+          <input name="name" placeholder="Ваше имя" class="px-3 py-2 rounded-xl border border-slate-300" required />
+          <input name="phone" type="tel" placeholder="Телефон" class="px-3 py-2 rounded-xl border border-slate-300" required />
+          <textarea name="msg" placeholder="Коротко опишите задачу" rows="4" class="px-3 py-2 rounded-xl border border-slate-300" required></textarea>
+          <button class="px-5 py-3 rounded-2xl bg-brand-600 text-white font-semibold hover:bg-brand-700 shadow-soft">Отправить</button>
+          <div id="contactResult" class="hidden p-4 rounded-2xl bg-green-100 text-green-900">Спасибо! Заявка отправлена.</div>
+        </form>
+      </div>
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-soft">
+        <iframe title="Карта" class="w-full h-80 rounded-xl" src="https://maps.google.com/maps?q=Москва&t=&z=11&ie=UTF8&iwloc=&output=embed"></iframe>
+        <div class="mt-4 grid sm:grid-cols-3 gap-3 text-sm text-slate-700">
+          <div><div class="font-semibold">Телефон</div><a href="tel:+79990000000" class="text-brand-700">+7 (999) 000‑00‑00</a></div>
+          <div><div class="font-semibold">Email</div><a href="mailto:info@top-pol.ru" class="text-brand-700">info@top-pol.ru</a></div>
+          <div><div class="font-semibold">Адрес</div><div>Москва, ул. Примерная, 1</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-900 text-slate-300">
+    <div class="max-w-7xl mx-auto px-4 py-10 grid md:grid-cols-4 gap-8">
+      <div>
+        <div class="text-white text-xl font-extrabold">Топ‑Пол</div>
+        <p class="mt-2 text-sm">Оригинальный шаблон сайта без использования чьих‑либо материалов.</p>
+      </div>
+      <div>
+        <div class="text-white font-semibold">Разделы</div>
+        <ul class="mt-2 grid gap-2 text-sm">
+          <li><a href="#catalog" class="hover:underline">Каталог</a></li>
+          <li><a href="#services" class="hover:underline">Услуги</a></li>
+          <li><a href="#portfolio" class="hover:underline">Портфолио</a></li>
+          <li><a href="#calc" class="hover:underline">Калькулятор</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold">Документы</div>
+        <ul class="mt-2 grid gap-2 text-sm">
+          <li><a href="#" class="hover:underline">Политика конфиденциальности</a></li>
+          <li><a href="#" class="hover:underline">Пользовательское соглашение</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="text-white font-semibold">Мы на связи</div>
+        <p class="mt-2 text-sm">Пн–Сб: 9:00–19:00</p>
+        <a href="tel:+79990000000" class="text-white font-semibold">+7 (999) 000‑00‑00</a>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 px-4 py-6 text-center text-xs">© <span id="year"></span> Топ‑Пол. Все права защищены.</div>
+  </footer>
+
+  <!-- Quote modal -->
+  <dialog id="quoteModal" class="rounded-2xl p-0 w-[min(92vw,640px)] shadow-2xl">
+    <form method="dialog" class="p-6 bg-white rounded-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <div class="text-lg font-bold">Быстрая заявка</div>
+        <button class="p-2">✕</button>
+      </div>
+      <div class="grid gap-3">
+        <input placeholder="Имя" class="px-3 py-2 rounded-xl border border-slate-300" />
+        <input type="tel" placeholder="Телефон" class="px-3 py-2 rounded-xl border border-slate-300" />
+        <textarea rows="3" placeholder="Коротко опишите задачу" class="px-3 py-2 rounded-xl border border-slate-300"></textarea>
+        <button class="mt-2 px-5 py-3 rounded-2xl bg-brand-600 text-white font-semibold hover:bg-brand-700 shadow-soft">Отправить</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script>
+    // Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const mm = document.getElementById('mobileMenu');
+    document.getElementById('openMenu').addEventListener('click', () => mm.classList.remove('hidden'));
+    document.getElementById('closeMenu').addEventListener('click', () => mm.classList.add('hidden'));
+
+    // Modal
+    const modal = document.getElementById('quoteModal');
+    document.getElementById('openQuote').addEventListener('click', () => modal.showModal());
+
+    // Fake product data (замените на реальное API/1C/CRM)
+    const data = [
+      { id: 1, title: 'Ламинат Nordic Oak 33 кл.', category: 'Для дома', tag: 'home', price: 1290, img: 'https://images.unsplash.com/photo-1552324190-9ef8d32106d2?q=80&w=1400&auto=format&fit=crop' },
+      { id: 2, title: 'Кварц‑винил Stone SPC', category: 'Влажные зоны', tag: 'wet', price: 1890, img: 'https://images.unsplash.com/photo-1598300183876-0e7dd3601c3f?q=80&w=1400&auto=format&fit=crop' },
+      { id: 3, title: 'Паркет ёлка Дуб Натур', category: 'Для дома', tag: 'home', price: 4590, img: 'https://images.unsplash.com/photo-1467043153537-a4f570bb16b6?q=80&w=1400&auto=format&fit=crop' },
+      { id: 4, title: 'Коммерческий линолеум Pro', category: 'Офис', tag: 'office', price: 990, img: 'https://images.unsplash.com/photo-1523419409543-a7e40c207c9a?q=80&w=1400&auto=format&fit=crop' },
+      { id: 5, title: 'Ковролин SoftTouch', category: 'Для дома', tag: 'home', price: 850, img: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1400&auto=format&fit=crop' },
+      { id: 6, title: 'ПВХ плитка Loft', category: 'Офис', tag: 'office', price: 1650, img: 'https://images.unsplash.com/photo-1449247709967-d4461a6a6103?q=80&w=1400&auto=format&fit=crop' }
+    ];
+
+    const productsEl = document.getElementById('products');
+    const tpl = document.getElementById('product-card');
+    const searchEl = document.getElementById('search');
+    const filterEl = document.getElementById('filter');
+
+    const cart = new Map();
+
+    function render(list) {
+      productsEl.innerHTML = '';
+      list.forEach(item => {
+        const node = tpl.content.cloneNode(true);
+        node.querySelector('img').src = item.img;
+        node.querySelector('[data-title]').textContent = item.title;
+        node.querySelector('[data-category]').textContent = item.category;
+        node.querySelector('[data-price]').textContent = new Intl.NumberFormat('ru-RU').format(item.price) + ' ₽/м²';
+        node.querySelector('[data-add]').addEventListener('click', () => addToCart(item));
+        productsEl.appendChild(node);
+      });
+    }
+
+    function applyFilters() {
+      const q = (searchEl.value || '').toLowerCase();
+      const tag = filterEl.value;
+      const filtered = data.filter(d => {
+        const okTag = tag === 'all' || d.tag === tag;
+        const okSearch = d.title.toLowerCase().includes(q) || d.category.toLowerCase().includes(q);
+        return okTag && okSearch;
+      });
+      render(filtered);
+    }
+
+    searchEl.addEventListener('input', applyFilters);
+    filterEl.addEventListener('change', applyFilters);
+    render(data);
+
+    // Cart
+    const cartBar = document.getElementById('cartBar');
+    const cartCount = document.getElementById('cartCount');
+    const cartTotal = document.getElementById('cartTotal');
+
+    function addToCart(item) {
+      cart.set(item.id, (cart.get(item.id) || 0) + 1);
+      updateCartBar();
+    }
+    function updateCartBar() {
+      let count = 0, total = 0;
+      for (const [id, qty] of cart) {
+        const item = data.find(d => d.id === id);
+        count += qty;
+        total += qty * item.price;
+      }
+      if (count > 0) {
+        cartBar.classList.remove('hidden');
+      }
+      cartCount.textContent = count;
+      cartTotal.textContent = new Intl.NumberFormat('ru-RU').format(total);
+    }
+
+    // Quote calculator (очень упрощённый)
+    document.getElementById('quoteForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const form = new FormData(e.target);
+      const area = Number(form.get('area') || 0);
+      const type = form.get('type');
+      const base = form.get('base');
+      const warm = document.getElementById('underfloor').checked;
+
+      const priceMap = { laminate: 1290, vinyl: 1890, parquet: 4590, carpet: 850 };
+      const installMap = { laminate: 500, vinyl: 650, parquet: 1200, carpet: 300 };
+
+      let material = priceMap[type] * area;
+      let install = installMap[type] * area;
+      let prep = base === 'needs' ? 350 * area : 0;
+      let extra = warm ? 200 * area : 0;
+      const total = material + install + prep + extra;
+
+      const out = document.getElementById('quoteResult');
+      out.innerHTML = `Ориентировочная смета: <b>${new Intl.NumberFormat('ru-RU').format(total)} ₽</b><br/>
+        Материалы: ${new Intl.NumberFormat('ru-RU').format(material)} ₽ · Монтаж: ${new Intl.NumberFormat('ru-RU').format(install)} ₽` +
+        (prep ? ` · Подготовка: ${new Intl.NumberFormat('ru-RU').format(prep)} ₽` : '') +
+        (extra ? ` · Тёплый пол: ${new Intl.NumberFormat('ru-RU').format(extra)} ₽` : '');
+      out.classList.remove('hidden');
+      out.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+
+    // Contact form (имитация отправки)
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const res = document.getElementById('contactResult');
+      res.classList.remove('hidden');
+      setTimeout(()=> res.classList.add('hidden'), 4000);
+    });
+  </script>
+</body>
+</html>
